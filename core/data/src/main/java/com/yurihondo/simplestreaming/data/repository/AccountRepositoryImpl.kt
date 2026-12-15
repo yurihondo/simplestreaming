@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.datastore.core.DataStore
+import com.yurihondo.simplestreaming.data.BuildConfig
 import com.yurihondo.simplestreaming.data.model.GoogleApiAccessToken
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
@@ -38,7 +39,7 @@ internal class AccountRepositoryImpl @Inject constructor(
     companion object {
         private const val AUTHORIZATION_EP_URI = "https://accounts.google.com/o/oauth2/v2/auth"
         private const val TOKEN_EP_URI = "https://oauth2.googleapis.com/token"
-        private const val CLIENT_ID = ""
+        private const val CLIENT_ID = BuildConfig.OAUTH_CLIENT_ID
         private const val REDIRECT_PATH = "/google"
         private const val SCOPE = "https://www.googleapis.com/auth/youtube"
     }
