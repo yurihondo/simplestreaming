@@ -60,6 +60,7 @@ android {
             )
             resources {
                 excludes.add("META-INF/DEPENDENCIES")
+                excludes.add("META-INF/INDEX.LIST")
             }
         }
     }
