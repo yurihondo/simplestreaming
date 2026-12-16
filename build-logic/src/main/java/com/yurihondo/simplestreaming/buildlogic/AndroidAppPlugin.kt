@@ -11,7 +11,7 @@ class AndroidAppPlugin: Plugin<Project> {
             }
             configureAndroid()
             androidApplication {
-                defaultConfig.targetSdk = 34
+                defaultConfig.targetSdk = 37
             }
         }
     }
