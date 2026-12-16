@@ -23,14 +23,14 @@ import com.google.api.services.youtube.model.LiveBroadcastSnippet
 import com.google.api.services.youtube.model.LiveBroadcastStatus
 import com.google.api.services.youtube.model.LiveStream
 import com.google.api.services.youtube.model.LiveStreamSnippet
+import com.pedro.common.ConnectChecker
 import com.pedro.encoder.Frame
 import com.pedro.encoder.audio.AudioEncoder
-import com.pedro.encoder.audio.GetAacData
+import com.pedro.encoder.audio.GetAudioData
 import com.pedro.encoder.video.FormatVideoEncoder
 import com.pedro.encoder.video.GetVideoData
 import com.pedro.encoder.video.VideoEncoder
 import com.pedro.rtmp.rtmp.RtmpClient
-import com.pedro.rtmp.utils.ConnectCheckerRtmp
 import com.yurihondo.simplestreaming.data.model.GoogleApiAccessToken
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -137,34 +137,34 @@ internal class LiveStreamingRepositoryImpl @Inject constructor(
     }
 
     private fun setupRtmpClient(streamUrl: String) {
-        val connectChecker = object : ConnectCheckerRtmp {
-            override fun onAuthErrorRtmp() {
+        val connectChecker = object : ConnectChecker {
+            override fun onAuthError() {
                 Log.d("YTLiveStreamingApi", "auth error")
             }
 
-            override fun onAuthSuccessRtmp() {
+            override fun onAuthSuccess() {
                 Log.d("YTLiveStreamingApi", "auth success")
             }
 
-            override fun onConnectionFailedRtmp(reason: String) {
+            override fun onConnectionFailed(reason: String) {
                 Log.d("YTLiveStreamingApi", "connection failed: $reason")
             }
 
-            override fun onConnectionStartedRtmp(rtmpUrl: String) {
-                Log.d("YTLiveStreamingApi", "connection started: $rtmpUrl")
+            override fun onConnectionStarted(url: String) {
+                Log.d("YTLiveStreamingApi", "connection started: $url")
             }
 
-            override fun onConnectionSuccessRtmp() {
+            override fun onConnectionSuccess() {
                 Log.d("YTLiveStreamingApi", "connection success")
                 _isStreaming.value = true
             }
 
-            override fun onDisconnectRtmp() {
+            override fun onDisconnect() {
                 Log.d("YTLiveStreamingApi", "disconnected")
                 _isStreaming.value = false
             }
 
-            override fun onNewBitrateRtmp(bitrate: Long) {
+            override fun onNewBitrate(bitrate: Long) {
                 Log.d("YTLiveStreamingApi", "new bitrate: $bitrate")
             }
         }
@@ -175,7 +175,7 @@ internal class LiveStreamingRepositoryImpl @Inject constructor(
 
     private fun startVideoEncoder() {
         videoEncoder = VideoEncoder(object : GetVideoData {
-            override fun onSpsPpsVps(sps: ByteBuffer, pps: ByteBuffer, vps: ByteBuffer?) {
+            override fun onVideoInfo(sps: ByteBuffer, pps: ByteBuffer?, vps: ByteBuffer?) {
                 rtmpClient?.setVideoInfo(sps, pps, vps)
             }
 
@@ -232,11 +232,11 @@ internal class LiveStreamingRepositoryImpl @Inject constructor(
     }
 
     private fun startAudioEncoder() {
-        audioEncoder = AudioEncoder(object : GetAacData {
-            override fun getAacData(aacBuffer: ByteBuffer, info: MediaCodec.BufferInfo) {
+        audioEncoder = AudioEncoder(object : GetAudioData {
+            override fun getAudioData(aacBuffer: ByteBuffer, info: MediaCodec.BufferInfo) {
                 Log.d(
                     "YTLiveStreamingApi",
-                    "getAacData is called, info: presentationTimeUs = ${info.presentationTimeUs}, offset = ${info.offset}, size = ${info.size}, flags = ${info.flags}"
+                    "getAudioData is called, info: presentationTimeUs = ${info.presentationTimeUs}, offset = ${info.offset}, size = ${info.size}, flags = ${info.flags}"
                 )
                 rtmpClient?.sendAudio(aacBuffer, info)
             }
@@ -245,7 +245,7 @@ internal class LiveStreamingRepositoryImpl @Inject constructor(
                 // NOP
             }
         })
-        audioEncoder?.prepareAudioEncoder(128 * 1024, 44100, false, 0)
+        audioEncoder?.prepareAudioEncoder(128 * 1024, 44100, false)
         audioEncoder?.start()
 
 
