@@ -2,6 +2,7 @@
 plugins {
     id("com.yurihondo.simplestreaming.buildlogic.android.library")
     id("com.yurihondo.simplestreaming.buildlogic.android.kotlin")
+    id("org.jetbrains.kotlin.plugin.compose")
     id("com.yurihondo.simplestreaming.buildlogic.android.hilt")
 }
 
@@ -15,10 +16,6 @@ android {
     @Suppress("UnstableApiUsage")
     buildFeatures {
         compose = true
-    }
-
-    composeOptions {
-        kotlinCompilerExtensionVersion = libs.versions.composeCompiler.get()
     }
 }
 
