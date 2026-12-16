@@ -1,5 +1,5 @@
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 ksp = "2.3.15"
 kotlinxCoroutines = "1.8.1"
 
@@ -57,6 +57,8 @@ composeHiltNavigtation = { module = "androidx.hilt:hilt-navigation-compose", ver
 daggerHiltAndroid = { module = "com.google.dagger:hilt-android", version.ref = "dagger" }
 daggerHiltAndroidTesting = { module = "com.google.dagger:hilt-android-testing", version.ref = "dagger" }
 daggerHiltAndroidCompiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "dagger" }
+# Lets Hilt read metadata from newer Kotlin than its bundled kotlin-metadata-jvm supports
+kotlinMetadataJvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin" }
 
 # Androidx
 androidxCore = { module = "androidx.core:core-ktx", version.ref = "core" }
