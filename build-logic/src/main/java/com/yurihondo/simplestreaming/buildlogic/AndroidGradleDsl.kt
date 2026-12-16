@@ -22,7 +22,9 @@ fun Project.android(action: CommonExtension.() -> Unit) {
 
 fun Project.configureAndroid() {
     android {
-        compileSdk = 34
+        // Recent AndroidX / Compose releases require compiling against API 37.1.
+        compileSdk = 37
+        compileSdkMinor = 1
 
         defaultConfig.apply {
             minSdk = 33
