@@ -11,9 +11,7 @@ class AndroidLibraryPlugin: Plugin<Project> {
                 apply("com.android.library")
             }
 
-            androidLibrary {
-                configureAndroid()
-            }
+            configureAndroid()
         }
     }
 }
