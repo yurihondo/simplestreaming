@@ -1,6 +1,7 @@
 plugins {
     id("com.yurihondo.simplestreaming.buildlogic.android.application")
     id("com.yurihondo.simplestreaming.buildlogic.android.kotlin")
+    id("org.jetbrains.kotlin.plugin.compose")
     id("com.yurihondo.simplestreaming.buildlogic.android.hilt")
     id("com.google.android.gms.oss-licenses-plugin")
 }
@@ -45,10 +46,6 @@ android {
     @Suppress("UnstableApiUsage")
     buildFeatures {
         compose = true
-    }
-
-    composeOptions {
-        kotlinCompilerExtensionVersion = libs.versions.composeCompiler.get()
     }
 
     packaging {
