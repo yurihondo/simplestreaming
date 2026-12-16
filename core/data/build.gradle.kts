@@ -49,7 +49,7 @@ dependencies {
     // DataStore
     implementation(libs.dataStore)
 
-    implementation("com.github.pedroSG94.RootEncoder:library:2.3.1")
+    implementation("com.github.pedroSG94.RootEncoder:library:2.8.2")
 
     // Test
     testImplementation(libs.junit)
