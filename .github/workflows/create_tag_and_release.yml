@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           
@@ -38,28 +38,19 @@ jobs:
         id: generate_release_notes
         run: |
           echo "Running git log --oneline from ${{ github.event.inputs.tag_previous }} to ${{ github.event.inputs.tag }}"
-          echo $(git log --oneline ${{ github.event.inputs.tag_previous }}..${{ github.event.inputs.tag }})
-          git_log_output="$(git log --oneline ${{ github.event.inputs.tag_previous }}..${{ github.event.inputs.tag }})"
-          IFS=$'\n'
-          output=""
-          for line in "$git_log_output"; do
-          echo "Processing line: $line"
-          line="${line//'%'/'%25'}"
-          line="${line//$'\n'/'%0A'}"
-          line="${line//$'\r'/'%0D'}"
-          output+="$line%0A"
-          done
-          echo "::set-output name=notes::${output}"
-          echo "Final output: $output"
+          {
+            echo "notes<<RELEASE_NOTES_EOF"
+            git log --oneline ${{ github.event.inputs.tag_previous }}..${{ github.event.inputs.tag }}
+            echo "RELEASE_NOTES_EOF"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Create Release
         id: create_release
-        uses: actions/create-release@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        uses: softprops/action-gh-release@v3
         with:
+          token: ${{ secrets.GITHUB_TOKEN }}
           tag_name: ${{ github.event.inputs.tag }}
-          release_name: Release ${{ github.event.inputs.tag }}
+          name: Release ${{ github.event.inputs.tag }}
           body: ${{ steps.generate_release_notes.outputs.notes }}
           draft: false
           prerelease: false
