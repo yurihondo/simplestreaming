@@ -9,8 +9,9 @@ class AndroidAppPlugin: Plugin<Project> {
             with(pluginManager) {
                 apply("com.android.application")
             }
+            configureAndroid()
             androidApplication {
-                configureAndroid()
+                defaultConfig.targetSdk = 37
             }
         }
     }
